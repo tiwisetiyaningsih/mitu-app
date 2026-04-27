@@ -1,0 +1,221 @@
+
+:root {
+  --primary-red: #b32a1e;
+  --light-gray: #f8f9fa;
+  --text-dark: #333;
+  --text-muted: #777;
+  --input-bg: #e8dede; /* Warna input di gambar baru */
+}
+
+
+/* Animasi muncul halus */
+.fade-in {
+  animation: fadeIn 0.4s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Style Input Data */
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  margin-bottom: 10px;
+}
+
+.input-group input {
+  padding: 15px 10px; /* Lebih gemuk sedikit */
+  background-color: var(--input-bg); /* Sesuai gambar baru */
+  border: none; /* Tidak ada border, hanya warna background */
+  border-radius: 10px; /* Lebih bulat */
+  font-size: 0.95rem;
+  color: var(--text-dark);
+}
+
+.input-group input:focus {
+  outline: 2px solid var(--primary-red);
+  background-color: #f1e9e9;
+}
+
+.btn-back {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 0.8rem;
+  margin-bottom: 10px;
+  padding: 0;
+}
+
+.btn-back:hover {
+  color: var(--primary-red);
+}
+
+/* Perbaikan mini-card di sidebar agar dinamis */
+.mini-card {
+  opacity: 0.5;
+  transition: all 0.3s;
+}
+
+.mini-card.active {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.2) !important;
+  border: 1px solid white !important;
+}
+
+.register-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f0e4e4; /* Background luar lembut */
+}
+
+.register-card {
+  display: flex;
+  width: 900px;
+  
+  /* --- PERUBAHAN UTAMA DI SINI --- */
+  height: auto; /* Jangan gunakan tinggi statis! Biarkan isinya mengatur tinggi */
+  min-height: 550px; /* Opsional: Setinggi ini agar Step 1 tidak terlalu pendek */
+  align-items: flex-start; /* Pastikan sidebar dan form sejajar di atas */
+  /* --- END PERUBAHAN --- */
+
+  background: white;
+  border-radius: 20px;
+  overflow: hidden; /* Tetap pertahankan ini agar ujung sidebar tidak bocor */
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* SIDEBAR STYLES */
+.sidebar {
+  flex: 0.8;
+  background-color: var(--primary-red);
+  color: white;
+  padding: 60px 40px; /* Padding lebih besar di atas/bawah agar konten tidak mepet */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* Ubah ini agar konten sidebar di atas */
+  align-self: stretch; /* Memastikan sidebar selalu setinggi card utama */
+  gap: 30px; /* Jarak antar elemen di sidebar lebih rapi */
+}
+
+.logo-section {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.logo-text { font-size: 1.2rem; margin: 0; }
+.logo-sub { font-size: 0.6rem; letter-spacing: 2px; margin: 0; opacity: 0.8; }
+
+.sidebar-content h1 {
+  font-size: 2.5rem;
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.sidebar-footer .mini-card {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* FORM SECTION STYLES */
+.form-section {
+  flex: 1.2;
+  padding: 60px; /* Pastikan padding cukup agar input tidak mepet ujung */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.step-indicator {
+  margin-bottom: 30px;
+}
+
+.step-label {
+  color: var(--primary-red);
+  font-size: 0.8rem;
+  font-weight: bold;
+  background: #fdecea;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.dots {
+  display: flex;
+  gap: 5px;
+  margin-top: 10px;
+}
+
+.dot { width: 8px; height: 8px; background: #ddd; border-radius: 50%; }
+.dot.active { width: 20px; background: var(--primary-red); border-radius: 10px; }
+
+.instruction {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 30px;
+}
+
+.role-selection {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.role-box {
+  flex: 1;
+  border: 1px solid #eee;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.role-box.selected {
+  border-color: var(--primary-red);
+  box-shadow: 0 5px 15px rgba(179, 42, 30, 0.1);
+}
+
+.role-icon { font-size: 2rem; display: block; margin-bottom: 10px; }
+.role-name { display: block; font-weight: bold; margin-bottom: 5px; }
+.role-domain { font-size: 0.7rem; color: var(--text-muted); }
+
+.btn-continue {
+  background: #d48e87; /* Warna sesuai gambar */
+  color: white;
+  border: none;
+  padding: 15px;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+  margin-top: 20px; /* Beri jarak dari input field */
+  padding: 15px 50px;
+  border-radius: 12px;
+}
+
+.btn-continue:hover { background: var(--primary-red); }
+
+.login-prompt {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.85rem;
+}
+
+.logo-img {
+  width: 150px;      /* Atur lebar gambar */
+  height: auto;     /* Biarkan tinggi menyesuaikan otomatis agar tidak gepeng */
+  object-fit: contain; /* Memastikan gambar pas di dalam frame tanpa terpotong */
+}
+
+.login-prompt a { color: var(--primary-red); font-weight: bold; text-decoration: none; }

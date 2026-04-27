@@ -1,0 +1,641 @@
+/* ─── Overlay & Container ─── */
+.denah-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1100;
+  padding: 16px;
+}
+
+.denah-modal {
+  background: #fff;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 900px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+}
+
+/* ─── Header ─── */
+.denah-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-bottom: 1px solid #f0f0f0;
+  flex-shrink: 0;
+}
+
+.denah-header-left h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: #111;
+}
+
+.denah-header-left p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: #aaa;
+}
+
+.denah-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.denah-close-btn {
+  background: #f5f5f5;
+  border: none;
+  border-radius: 8px;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #666;
+  transition: background 0.15s;
+}
+
+.denah-close-btn:hover { background: #eee; }
+
+/* ─── Tabs ─── */
+.denah-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 12px 24px 0;
+  border-bottom: 1px solid #f0f0f0;
+  flex-shrink: 0;
+}
+
+.denah-tab {
+  padding: 9px 18px;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 600;
+  color: #aaa;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: all 0.15s;
+  border-radius: 6px 6px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.denah-tab:hover { color: #555; background: #fafafa; }
+
+.denah-tab.active {
+  color: #c0392b;
+  border-bottom: 2px solid #c0392b;
+  background: #fff;
+}
+
+/* ─── Body ─── */
+.denah-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+}
+
+/* ─── Preview Tab ─── */
+.denah-preview-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.denah-preview-meta {
+  font-size: 12px;
+  color: #999;
+}
+
+.denah-preview-meta strong {
+  color: #555;
+  font-weight: 700;
+}
+
+.denah-compass {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #888;
+}
+
+/* ─── Map Canvas ─── */
+.denah-map-canvas {
+  background: #f8f6f1;
+  border-radius: 14px;
+  border: 2px solid #e0ddd5;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.denah-map-canvas::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+
+.denah-entrance {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #888;
+  letter-spacing: 1.5px;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.denah-entrance-line {
+  flex: 1;
+  height: 1px;
+  border-top: 2px dashed #ccc;
+}
+
+.denah-zones-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 10px;
+}
+
+/* Zone card */
+.denah-zone {
+  border-radius: 10px;
+  padding: 12px;
+  border: 2px solid transparent;
+  position: relative;
+}
+
+.denah-zone.zona-a { background: #fff0f0; border-color: #f5c6c6; }
+.denah-zone.zona-b { background: #eff6ff; border-color: #bdd7f5; }
+.denah-zone.zona-c { background: #effff5; border-color: #b2eecb; }
+.denah-zone.zona-d { background: #fffbeb; border-color: #f5e0a0; }
+.denah-zone.zona-e { background: #f5f0ff; border-color: #d4c0f5; grid-column: 2 / 4; }
+
+.denah-zone-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+.denah-zone-letter {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.zona-a .denah-zone-letter { background: #c0392b; }
+.zona-b .denah-zone-letter { background: #2471a3; }
+.zona-c .denah-zone-letter { background: #1e8449; }
+.zona-d .denah-zone-letter { background: #a04000; }
+.zona-e .denah-zone-letter { background: #6c3483; }
+
+.denah-zone-name {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.zona-a .denah-zone-name { color: #c0392b; }
+.zona-b .denah-zone-name { color: #2471a3; }
+.zona-c .denah-zone-name { color: #1e8449; }
+.zona-d .denah-zone-name { color: #a04000; }
+.zona-e .denah-zone-name { color: #6c3483; }
+
+.denah-zone-count {
+  margin-left: auto;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 20px;
+}
+
+.zona-a .denah-zone-count { background: #ffd5d5; color: #c0392b; }
+.zona-b .denah-zone-count { background: #d0e8fa; color: #2471a3; }
+.zona-c .denah-zone-count { background: #c8f0da; color: #1e8449; }
+.zona-d .denah-zone-count { background: #f5e0a0; color: #a04000; }
+.zona-e .denah-zone-count { background: #e0d0f8; color: #6c3483; }
+
+/* Stand cards in zone */
+.denah-stands-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+}
+
+.denah-zone.zona-e .denah-stands-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.denah-stand-card {
+  background: #fff;
+  border-radius: 7px;
+  padding: 8px 9px;
+  border: 1px solid rgba(0,0,0,0.07);
+  cursor: pointer;
+  transition: all 0.15s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.denah-stand-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.denah-stand-num {
+  font-size: 10px;
+  font-weight: 800;
+  margin-bottom: 3px;
+  padding: 1px 5px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.zona-a .denah-stand-num { background: #fff0f0; color: #c0392b; }
+.zona-b .denah-stand-num { background: #eff6ff; color: #2471a3; }
+.zona-c .denah-stand-num { background: #effff5; color: #1e8449; }
+.zona-d .denah-stand-num { background: #fffbeb; color: #a04000; }
+.zona-e .denah-stand-num { background: #f5f0ff; color: #6c3483; }
+
+.denah-stand-name {
+  font-size: 11px;
+  font-weight: 600;
+  color: #333;
+  line-height: 1.3;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.denah-stand-empty {
+  background: rgba(255,255,255,0.5);
+  border-radius: 7px;
+  padding: 10px;
+  border: 1px dashed rgba(0,0,0,0.12);
+  text-align: center;
+  font-size: 10px;
+  color: #ccc;
+}
+
+/* Lorong label */
+.denah-lorong {
+  text-align: center;
+  font-size: 10px;
+  color: #999;
+  letter-spacing: 1px;
+  font-weight: 600;
+  padding: 6px 0;
+  grid-column: 2 / 3;
+  align-self: center;
+}
+
+/* Facilities bar */
+.denah-facilities {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.denah-facility-chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  background: #fff;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #555;
+  border: 1px solid #e8e8e8;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.denah-disclaimer {
+  text-align: center;
+  font-size: 11px;
+  color: #bbb;
+  margin-top: 12px;
+}
+
+/* ─── Kelola Tab ─── */
+.denah-kelola-section {
+  margin-bottom: 24px;
+}
+
+.denah-kelola-section h3 {
+  font-size: 14px;
+  font-weight: 800;
+  color: #111;
+  margin: 0 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.denah-kelola-section h3 span {
+  font-size: 11px;
+  font-weight: 600;
+  color: #aaa;
+  padding: 2px 8px;
+  background: #f5f5f5;
+  border-radius: 20px;
+}
+
+/* Zone form */
+.denah-zone-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.denah-zone-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fafafa;
+  border-radius: 10px;
+  padding: 12px 14px;
+  border: 1px solid #f0f0f0;
+}
+
+.denah-zone-row-letter {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.denah-zone-row input {
+  flex: 1;
+  border: 1.5px solid #e8e8e8;
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 13px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.denah-zone-row input:focus {
+  border-color: #c0392b;
+}
+
+.denah-zone-row-del {
+  background: #fff5f5;
+  border: none;
+  border-radius: 6px;
+  padding: 7px 9px;
+  cursor: pointer;
+  color: #c0392b;
+  display: flex;
+  align-items: center;
+  transition: background 0.15s;
+}
+
+.denah-zone-row-del:hover { background: #ffd5d5; }
+
+.denah-add-zone-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  background: #fff;
+  border: 1.5px dashed #c0392b;
+  border-radius: 8px;
+  color: #c0392b;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: background 0.15s;
+  width: 100%;
+  justify-content: center;
+}
+
+.denah-add-zone-btn:hover { background: #fff5f5; }
+
+/* Stand assignment */
+.denah-assign-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.denah-assign-card {
+  background: #fafafa;
+  border: 1px solid #f0f0f0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.denah-assign-card-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  flex-shrink: 0;
+  background: #f0f0f0;
+  color: #888;
+}
+
+.denah-assign-card-name {
+  flex: 1;
+  font-size: 12px;
+  font-weight: 600;
+  color: #222;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.denah-assign-select {
+  border: 1.5px solid #e8e8e8;
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 11px;
+  outline: none;
+  color: #444;
+  cursor: pointer;
+  background: #fff;
+  max-width: 90px;
+  transition: border-color 0.15s;
+}
+
+.denah-assign-select:focus { border-color: #c0392b; }
+
+/* Info fields */
+.denah-info-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.denah-info-field label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #888;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.denah-info-field input {
+  width: 100%;
+  border: 1.5px solid #e8e8e8;
+  border-radius: 8px;
+  padding: 9px 11px;
+  font-size: 13px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+}
+
+.denah-info-field input:focus { border-color: #c0392b; }
+
+/* ─── Footer ─── */
+.denah-footer {
+  padding: 14px 24px;
+  border-top: 1px solid #f0f0f0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-shrink: 0;
+  background: #fff;
+}
+
+.denah-btn-batal {
+  padding: 10px 22px;
+  border-radius: 8px;
+  border: 1.5px solid #e0e0e0;
+  background: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  color: #666;
+  cursor: pointer;
+}
+
+.denah-btn-simpan {
+  padding: 10px 26px;
+  border-radius: 8px;
+  border: none;
+  background: #c0392b;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(192,57,43,0.28);
+  transition: background 0.15s;
+}
+
+.denah-btn-simpan:hover { background: #a93226; }
+
+/* ─── Stand Detail Tooltip/Popup ─── */
+.denah-stand-popup {
+  position: fixed;
+  background: #fff;
+  border-radius: 12px;
+  padding: 14px 16px;
+  width: 220px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  border: 1px solid #eee;
+  z-index: 1200;
+  pointer-events: none;
+}
+
+.denah-stand-popup-name {
+  font-size: 13px;
+  font-weight: 800;
+  color: #111;
+  margin-bottom: 6px;
+}
+
+.denah-stand-popup-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: #777;
+  margin-bottom: 3px;
+}
+
+/* ─── Empty State ─── */
+.denah-empty {
+  text-align: center;
+  padding: 40px 20px;
+  color: #ccc;
+}
+
+.denah-empty-icon { font-size: 40px; margin-bottom: 10px; }
+.denah-empty-text { font-size: 14px; font-weight: 600; color: #bbb; }
+.denah-empty-sub  { font-size: 12px; color: #ccc; margin-top: 4px; }
+
+/* ─── Badge saved ─── */
+.denah-saved-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  background: #f0fff4;
+  border: 1px solid #b2eecb;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1e8449;
+  animation: fadeInOut 2.5s ease forwards;
+}
+
+@keyframes fadeInOut {
+  0%   { opacity: 0; transform: translateY(4px); }
+  15%  { opacity: 1; transform: translateY(0); }
+  75%  { opacity: 1; }
+  100% { opacity: 0; }
+}

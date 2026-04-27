@@ -1,0 +1,1208 @@
+:root {
+    --mitu-red: #d90000;
+    --mitu-dark-red: #a30000;
+    --text-dark: #212529;
+    --text-muted: #6c757d;
+    --border-color: #dee2e6;
+    --bg-light: #f8f9ff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-light);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* ===========================
+   LAYOUT
+=========================== */
+.ada-layout {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--bg-light);
+}
+
+/* ===========================
+   SIDEBAR
+=========================== */
+.ada-sidebar {
+    width: 210px;
+    min-width: 210px;
+    background-color: var(--mitu-red);
+    display: flex;
+    flex-direction: column;
+    padding: 28px 14px 20px 14px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.ada-logo {
+    margin-bottom: 36px;
+    padding-left: 6px;
+}
+
+.ada-logo-mark {
+    display: flex;
+    align-items: flex-start;
+    gap: 2px;
+}
+
+.ada-logo-m {
+    font-size: 30px;
+    font-weight: 900;
+    color: white;
+    letter-spacing: -2px;
+    line-height: 1;
+}
+
+.ada-logo-dot {
+    width: 7px;
+    height: 7px;
+    background: white;
+    border-radius: 50%;
+    margin-top: 4px;
+    flex-shrink: 0;
+}
+
+.ada-logo-itu {
+    font-size: 30px;
+    font-weight: 900;
+    color: white;
+    letter-spacing: -2px;
+    line-height: 1;
+}
+
+.ada-nav {
+    flex: 1;
+    width: 100%;
+}
+
+.ada-nav ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ada-nav ul li {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.ada-nav ul li:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+.ada-nav ul li.active {
+    background-color: white;
+    color: var(--text-dark);
+    font-weight: 700;
+}
+
+.ada-nav-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ada-nav ul li:not(.active) .ada-nav-icon svg {
+    stroke: rgba(255, 255, 255, 0.9);
+}
+
+.ada-nav ul li.active .ada-nav-icon svg {
+    stroke: var(--text-dark);
+}
+
+.ada-sidebar-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 14px;
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ada-admin-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 15px;
+    color: var(--mitu-red);
+    flex-shrink: 0;
+}
+
+.ada-admin-info p {
+    font-size: 12px;
+    color: white;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.ada-admin-info span {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* ===========================
+   MAIN
+=========================== */
+.ada-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-light);
+    overflow-y: auto;
+}
+
+.ada-topbar {
+    background: white;
+    padding: 12px 32px;
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.ada-search-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    max-width: 420px;
+    width: 100%;
+}
+
+.ada-search-icon {
+    position: absolute;
+    left: 12px;
+    display: flex;
+    align-items: center;
+}
+
+.ada-search-icon svg {
+    width: 15px;
+    height: 15px;
+    stroke: var(--text-muted);
+}
+
+.ada-search-input {
+    width: 100%;
+    padding: 9px 14px 9px 38px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 22px;
+    font-size: 13px;
+    outline: none;
+    background: white;
+    color: var(--text-dark);
+    font-family: inherit;
+    transition: border-color 0.2s;
+}
+
+.ada-search-input:focus {
+    border-color: var(--mitu-red);
+}
+
+.ada-search-input::placeholder {
+    color: var(--text-muted);
+}
+
+/* ===========================
+   CONTENT
+=========================== */
+.ada-content {
+    padding: 28px 32px;
+    flex: 1;
+}
+
+.ada-page-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+    letter-spacing: -0.4px;
+}
+
+.ada-page-subtitle {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+/* ===========================
+   ACTIVE EVENT CARDS
+=========================== */
+.ada-active-events {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.ada-event-card {
+    flex: 1;
+    background: white;
+    border: 1.5px solid var(--border-color);
+    border-radius: 12px;
+    padding: 16px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    cursor: pointer;
+    transition: box-shadow 0.2s, transform 0.15s;
+}
+
+.ada-event-card:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    transform: translateY(-2px);
+}
+
+.ada-event-thumb {
+    width: 96px;
+    height: 96px;
+    border-radius: 8px;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: #e9ecef;
+}
+
+.ada-event-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.ada-event-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ada-event-subdesc {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.ada-event-badge {
+    display: inline-block;
+    border: 1.5px solid var(--mitu-red);
+    color: var(--mitu-red);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+.ada-event-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.ada-event-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.ada-event-meta-row svg {
+    width: 13px;
+    height: 13px;
+    stroke: var(--text-muted);
+    flex-shrink: 0;
+}
+
+/* ===========================
+   TABLE SECTION
+=========================== */
+.ada-table-section {
+    background: white;
+    border-radius: 12px;
+    border: 1.5px solid var(--border-color);
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.ada-table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.ada-table-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+/* ADD BUTTON — inline, no text wrapping, small + icon */
+.ada-btn-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--mitu-red);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s, transform 0.1s;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.ada-btn-add:hover {
+    background: var(--mitu-dark-red);
+    transform: translateY(-1px);
+}
+
+.ada-btn-add svg {
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+}
+
+
+table.ada-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table.ada-table thead tr {
+    border-bottom: 1.5px solid var(--border-color);
+}
+
+table.ada-table thead th {
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-dark);
+    background: white;
+}
+
+table.ada-table tbody tr {
+    border-bottom: 1px solid var(--border-color);
+    transition: background 0.15s;
+}
+
+table.ada-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+table.ada-table tbody tr:hover {
+    background: #fafafa;
+}
+
+table.ada-table tbody td {
+    padding: 13px 16px;
+    font-size: 13px;
+    color: var(--text-dark);
+}
+
+.ada-td-name {
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ada-badge-kategori {
+    display: inline-block;
+    border: 1.5px solid var(--mitu-red);
+    color: var(--mitu-red);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.ada-status {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 12px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.ada-status.berlangsung {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.ada-status.akan-datang {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.ada-status.selesai {
+    background: #f3f4f6;
+    color: #4b5563;
+}
+
+.ada-action-btns {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.ada-btn-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    border: 1.5px solid var(--border-color);
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+}
+
+.ada-btn-icon:hover {
+    border-color: var(--mitu-red);
+    background: #fff5f5;
+}
+
+.ada-btn-icon svg {
+    width: 14px;
+    height: 14px;
+    stroke: var(--text-muted);
+}
+
+.ada-btn-icon:hover svg {
+    stroke: var(--mitu-red);
+}
+
+.ada-btn-icon.delete:hover {
+    border-color: #dc2626;
+    background: #fff5f5;
+}
+
+.ada-btn-icon.delete:hover svg {
+    stroke: #dc2626;
+}
+
+/* ===========================
+   MODAL OVERLAY (shared)
+=========================== */
+.ada-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: adaFadeIn 0.18s ease;
+}
+
+@keyframes adaFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* ===========================
+   DETAIL MODAL
+=========================== */
+.ada-modal {
+    background: white;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22);
+    animation: adaSlideUp 0.24s cubic-bezier(0.34, 1.5, 0.64, 1);
+    position: relative;
+}
+
+@keyframes adaSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(28px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.ada-modal-hero {
+    width: 100%;
+    height: 170px;
+    background: linear-gradient(135deg, var(--mitu-red) 0%, #8b0000 100%);
+    border-radius: 18px 18px 0 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.ada-modal-hero-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    background-image: repeating-linear-gradient(45deg, white 0px, white 1px, transparent 1px, transparent 14px);
+}
+
+.ada-modal-hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 0 24px;
+}
+
+.ada-modal-hero-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.65);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.ada-modal-hero-title {
+    color: white;
+    font-size: 18px;
+    font-weight: 800;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    line-height: 1.3;
+}
+
+.ada-modal-close {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+    width: 30px;
+    height: 30px;
+    background: rgba(255, 255, 255, 0.18);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: background 0.2s;
+}
+
+.ada-modal-close:hover {
+    background: rgba(255, 255, 255, 0.32);
+}
+
+.ada-modal-close svg {
+    width: 15px;
+    height: 15px;
+    stroke: white;
+}
+
+.ada-modal-body {
+    padding: 22px 24px;
+}
+
+.ada-modal-badge-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+}
+
+.ada-modal-badge {
+    display: inline-block;
+    border: 1.5px solid var(--mitu-red);
+    color: var(--mitu-red);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 20px;
+}
+
+.ada-modal-status {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 12px;
+    border-radius: 20px;
+}
+
+.ada-modal-desc {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.ada-modal-info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.ada-modal-info-item {
+    background: var(--bg-light);
+    border-radius: 10px;
+    padding: 11px 13px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+}
+
+.ada-modal-info-icon {
+    width: 30px;
+    height: 30px;
+    background: white;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.ada-modal-info-icon svg {
+    width: 14px;
+    height: 14px;
+    stroke: var(--mitu-red);
+}
+
+.ada-modal-info-label {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 600;
+}
+
+.ada-modal-info-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+}
+
+.ada-modal-preorder-box {
+    background: linear-gradient(135deg, #fff5f5 0%, #ffe8e8 100%);
+    border: 1.5px solid #fcc;
+    border-radius: 12px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.ada-modal-preorder-text {
+    flex: 1;
+}
+
+.ada-modal-preorder-text h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 3px;
+}
+
+.ada-modal-preorder-text p {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.ada-btn-preorder-modal {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--mitu-red);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    transition: background 0.2s, transform 0.1s;
+}
+
+.ada-btn-preorder-modal:hover {
+    background: var(--mitu-dark-red);
+    transform: translateY(-1px);
+}
+
+.ada-btn-preorder-modal svg {
+    width: 14px;
+    height: 14px;
+    stroke: white;
+}
+
+/* ===========================
+   FORM MODAL (Tambah / Edit)
+=========================== */
+.ada-form-modal {
+    background: white;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 680px;
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22);
+    animation: adaSlideUp 0.24s cubic-bezier(0.34, 1.5, 0.64, 1);
+    position: relative;
+}
+
+/* Accent strip top */
+.ada-form-modal-accent {
+    height: 6px;
+    background: linear-gradient(90deg, var(--mitu-red), #ff4444, var(--mitu-dark-red));
+    border-radius: 18px 18px 0 0;
+}
+
+.ada-form-modal-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 22px 28px 0 28px;
+}
+
+.ada-form-modal-head h2 {
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+}
+
+.ada-form-modal-head p {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.ada-form-modal-close {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--bg-light);
+    border: 1.5px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    margin-top: 2px;
+    transition: background 0.15s, border-color 0.15s;
+}
+
+.ada-form-modal-close:hover {
+    background: #fee2e2;
+    border-color: var(--mitu-red);
+}
+
+.ada-form-modal-close svg {
+    width: 14px;
+    height: 14px;
+    stroke: var(--text-muted);
+}
+
+.ada-form-modal-close:hover svg {
+    stroke: var(--mitu-red);
+}
+
+.ada-form-modal-body {
+    padding: 20px 28px 28px 28px;
+}
+
+/* Divider */
+.ada-form-divider {
+    height: 1px;
+    background: var(--border-color);
+    margin: 0 0 22px 0;
+}
+
+/* Field groups */
+.ada-form-group {
+    margin-bottom: 18px;
+}
+
+.ada-form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 7px;
+}
+
+.ada-form-input,
+.ada-form-select,
+.ada-form-textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 10px;
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--text-dark);
+    background: #fafbff;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.ada-form-input:focus,
+.ada-form-select:focus,
+.ada-form-textarea:focus {
+    border-color: var(--mitu-red);
+    box-shadow: 0 0 0 3px rgba(217, 0, 0, 0.08);
+    background: white;
+}
+
+.ada-form-input::placeholder,
+.ada-form-textarea::placeholder {
+    color: #b0b8c9;
+}
+
+.ada-form-select {
+    appearance: none;
+    cursor: pointer;
+}
+
+.ada-form-textarea {
+    resize: vertical;
+    min-height: 100px;
+    line-height: 1.6;
+}
+
+/* Row layouts */
+.ada-form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.ada-form-row-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+}
+
+/* Select wrapper arrow */
+.ada-select-wrap {
+    position: relative;
+}
+
+.ada-select-wrap::after {
+    content: "";
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 0;
+    height: 0;
+    border-left: 4px solid transparent;
+    border-right: 4px solid transparent;
+    border-top: 5px solid var(--text-muted);
+    pointer-events: none;
+}
+
+/* Footer buttons */
+.ada-form-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 6px;
+}
+
+.ada-btn-cancel {
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border-color);
+    background: white;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dark);
+    cursor: pointer;
+    font-family: inherit;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.ada-btn-cancel:hover {
+    border-color: var(--mitu-red);
+    color: var(--mitu-red);
+}
+
+.ada-btn-save {
+    padding: 10px 22px;
+    border-radius: 10px;
+    border: none;
+    background: var(--mitu-red);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ada-btn-save:hover {
+    background: var(--mitu-dark-red);
+    transform: translateY(-1px);
+}
+
+.ada-btn-save svg {
+    width: 14px;
+    height: 14px;
+    stroke: white;
+}
+
+/* ===========================
+   DELETE CONFIRM MODAL
+=========================== */
+.ada-delete-modal {
+    background: white;
+    border-radius: 18px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22);
+    animation: adaSlideUp 0.24s cubic-bezier(0.34, 1.5, 0.64, 1);
+    overflow: hidden;
+}
+
+.ada-delete-modal-top {
+    background: linear-gradient(135deg, #fff5f5, #ffe8e8);
+    padding: 32px 28px 24px 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.ada-delete-icon {
+    width: 56px;
+    height: 56px;
+    background: #fee2e2;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.ada-delete-icon svg {
+    width: 26px;
+    height: 26px;
+    stroke: var(--mitu-red);
+}
+
+.ada-delete-modal-top h3 {
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.ada-delete-modal-top p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+.ada-delete-name {
+    display: inline-block;
+    margin-top: 10px;
+    background: white;
+    border: 1.5px solid #fcc;
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--mitu-red);
+    max-width: 300px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.ada-delete-modal-foot {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 18px 24px;
+    border-top: 1px solid var(--border-color);
+}
+
+.ada-btn-delete-confirm {
+    padding: 10px 22px;
+    border-radius: 10px;
+    border: none;
+    background: #dc2626;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.ada-btn-delete-confirm:hover {
+    background: #b91c1c;
+    transform: translateY(-1px);
+}
+
+.ada-btn-delete-confirm svg {
+    width: 14px;
+    height: 14px;
+    stroke: white;
+}
+
+/* ===========================
+   TOAST NOTIFICATION
+=========================== */
+.ada-toast-wrap {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    z-index: 2000;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    pointer-events: none;
+}
+
+.ada-toast {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    border-radius: 14px;
+    padding: 14px 18px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.14), 0 0 0 1.5px var(--border-color);
+    min-width: 260px;
+    max-width: 340px;
+    animation: adaToastIn 0.3s cubic-bezier(0.34, 1.5, 0.64, 1);
+    pointer-events: all;
+}
+
+.ada-toast.exit {
+    animation: adaToastOut 0.25s ease forwards;
+}
+
+@keyframes adaToastIn {
+    from {
+        opacity: 0;
+        transform: translateX(40px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1);
+    }
+}
+
+@keyframes adaToastOut {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+}
+
+.ada-toast-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.ada-toast-icon.success {
+    background: #d1fae5;
+}
+
+.ada-toast-icon.success svg {
+    stroke: #059669;
+}
+
+.ada-toast-icon.error {
+    background: #fee2e2;
+}
+
+.ada-toast-icon.error svg {
+    stroke: #dc2626;
+}
+
+.ada-toast-icon svg {
+    width: 17px;
+    height: 17px;
+}
+
+.ada-toast-text {
+    flex: 1;
+}
+
+.ada-toast-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 1px;
+}
+
+.ada-toast-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+}
